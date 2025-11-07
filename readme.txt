@@ -1,0 +1,1 @@
+Replace these placeholder images with your own product photos. Current files are placeholders.

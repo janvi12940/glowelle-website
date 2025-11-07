@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin Login — Glowelle</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+
+  <style>
+    /* 🌸 Base */
+    body {
+      font-family: 'Inter', sans-serif;
+      background: linear-gradient(135deg, #fff0f5 0%, #ffe6ef 100%);
+      margin: 0;
+      color: #333;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    /* 🌸 Glassy Login Box */
+    .login-box {
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 8px 25px rgba(255, 142, 179, 0.2);
+      border-radius: 1.5rem;
+      padding: 3rem 2.5rem;
+      width: 100%;
+      max-width: 380px;
+      text-align: center;
+      animation: fadeIn 0.8s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* 🌸 Brand */
+    .brand {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: #ff7ca4;
+      margin-bottom: 1.5rem;
+      text-shadow: 0 0 8px rgba(255, 142, 179, 0.3);
+    }
+
+    h2 {
+      color: #ff8eb3;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      margin-bottom: 1.2rem;
+    }
+
+    p {
+      color: #555;
+      font-size: 0.95rem;
+      margin-bottom: 2rem;
+    }
+
+    /* 🌸 Input Fields */
+    .input-group {
+      text-align: left;
+      margin-bottom: 1.2rem;
+    }
+
+    label {
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: #444;
+      display: block;
+      margin-bottom: 0.4rem;
+    }
+
+    input {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #f3c8d6;
+      border-radius: 8px;
+      font-size: 1rem;
+      outline: none;
+      transition: border-color 0.3s ease;
+      background: rgba(255, 255, 255, 0.8);
+    }
+
+    input:focus {
+      border-color: #ff8eb3;
+      box-shadow: 0 0 8px rgba(255, 142, 179, 0.3);
+    }
+
+    /* 🌸 Login Button */
+    button {
+      background-color: #ff8eb3;
+      color: #fff;
+      border: none;
+      padding: 12px 20px;
+      width: 100%;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 1rem;
+      cursor: pointer;
+      margin-top: 1rem;
+      transition: all 0.3s ease;
+    }
+
+    button:hover {
+      background-color: #e8749c;
+      box-shadow: 0 0 15px rgba(255, 142, 179, 0.5);
+      transform: translateY(-2px);
+    }
+
+    /* 🌸 Footer */
+    footer {
+      position: absolute;
+      bottom: 1rem;
+      text-align: center;
+      width: 100%;
+      font-size: 0.85rem;
+      color: #777;
+    }
+
+    footer span {
+      color: #ff8eb3;
+    }
+
+    /* 🌸 Responsive */
+    @media (max-width: 480px) {
+      .login-box {
+        padding: 2rem 1.5rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- 🌸 Login Form -->
+  <div class="login-box">
+    <div class="brand">✨ Glowelle</div>
+    <h2>Admin Login</h2>
+    <p>Enter your credentials to access the Glowelle Admin Panel.</p>
+
+    <form id="login-form">
+      <div class="input-group">
+        <label for="username">Username</label>
+        <input type="text" id="username" placeholder="Enter username" required>
+      </div>
+
+      <div class="input-group">
+        <label for="password">Password</label>
+        <input type="password" id="password" placeholder="Enter password" required>
+      </div>
+
+      <button type="submit">Login</button>
+    </form>
+  </div>
+
+  <!-- 🌸 Footer -->
+  <footer>
+    <p>© <span id="year"></span> Glowelle Admin — Designed with 💖 for beauty & elegance.</p>
+  </footer>
+
+  <!-- 🌸 Script -->
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    document.getElementById("login-form").addEventListener("submit", function(e) {
+      e.preventDefault();
+      const username = document.getElementById("username").value.trim();
+      const password = document.getElementById("password").value.trim();
+
+      // Demo credentials (you can modify)
+      if (username === "admin" && password === "glowelle123") {
+        localStorage.setItem("glowelle_admin", "true");
+        alert("Welcome, Admin 💅");
+        window.location.href = "index1.html";
+      } else {
+        alert("Invalid credentials ❌");
+      }
+    });
+  </script>
+</body>
+</html>

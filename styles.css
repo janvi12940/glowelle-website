@@ -1,0 +1,59 @@
+/* 🌸 Product Grid Styling */
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+
+/* 🌸 Each product card */
+.product-card {
+  background: #fff;
+  border-radius: 1rem;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+  text-align: center;
+  padding: 1rem;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.product-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+}
+
+/* 🌸 Product images */
+.product-card img {
+  width: 100%;
+  height: 220px;         /* Adjust this height as you like */
+  object-fit: cover;     /* Keeps proper proportions */
+  border-radius: 0.8rem;
+  margin-bottom: 1rem;
+}
+
+/* 🌸 Product name & price */
+.product-card h3 {
+  font-size: 1.1rem;
+  margin-bottom: 0.5rem;
+}
+
+.price {
+  font-weight: 600;
+  color: #444;
+  margin-bottom: 1rem;
+}
+
+/* 🌸 Add to Cart button */
+.add-to-cart {
+  background-color: #ff8eb3;
+  color: white;
+  border: none;
+  padding: 10px 15px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: 0.3s;
+}
+
+.add-to-cart:hover {
+  background-color: #e8749c;
+}

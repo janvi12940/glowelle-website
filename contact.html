@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact — Glowelle</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+
+  <style>
+    /* 🌸 Base */
+    body {
+      font-family: 'Inter', sans-serif;
+      background: linear-gradient(135deg, #fff9fb 0%, #ffe6f0 100%);
+      color: #333;
+      margin: 0;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* 🌸 Header (same premium style) */
+    .site-header {
+      background: linear-gradient(135deg, rgba(255, 224, 234, 0.8), rgba(255, 243, 247, 0.8));
+      backdrop-filter: blur(12px);
+      box-shadow: 0 4px 20px rgba(255, 142, 179, 0.25);
+      padding: 1rem 2rem;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      border-bottom: 2px solid rgba(255, 182, 200, 0.2);
+    }
+
+    .header-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      font-weight: 700;
+      color: #ff7ca4;
+      text-decoration: none;
+      text-shadow: 0 0 10px rgba(255, 142, 179, 0.3);
+    }
+
+    .main-nav a {
+      text-decoration: none;
+      color: #333;
+      font-weight: 500;
+      margin-left: 1.8rem;
+      font-family: 'Inter', sans-serif;
+      font-size: 1rem;
+      position: relative;
+      transition: color 0.3s ease;
+    }
+
+    .main-nav a:hover,
+    .main-nav a.active {
+      color: #ff6f9e;
+    }
+
+    .cart-link {
+      font-weight: 600;
+      background-color: rgba(255, 142, 179, 0.1);
+      padding: 8px 14px;
+      border-radius: 8px;
+      transition: all 0.3s ease;
+    }
+
+    .cart-link:hover {
+      background-color: #ff8eb3;
+      color: #fff;
+      box-shadow: 0 0 12px rgba(255, 142, 179, 0.5);
+    }
+
+    /* 🌸 Contact Hero */
+    .contact-hero {
+      text-align: center;
+      padding: 6rem 2rem 3rem;
+      background: linear-gradient(135deg, #ffe3ec, #fff8fa);
+    }
+
+    .contact-hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 3rem;
+      color: #ff7ca4;
+      margin-bottom: 1rem;
+    }
+
+    .contact-hero p {
+      color: #555;
+      font-size: 1.1rem;
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    /* 🌸 Contact Form Section */
+    .contact-section {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: flex-start;
+      gap: 2rem;
+      padding: 4rem 2rem;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .contact-form {
+      flex: 1;
+      min-width: 320px;
+      background: rgba(255, 255, 255, 0.8);
+      padding: 2.5rem;
+      border-radius: 1rem;
+      box-shadow: 0 6px 15px rgba(255, 142, 179, 0.15);
+      backdrop-filter: blur(10px);
+    }
+
+    .contact-form h2 {
+      font-family: 'Playfair Display', serif;
+      color: #ff8eb3;
+      margin-bottom: 1rem;
+      text-align: center;
+    }
+
+    .contact-form label {
+      display: block;
+      margin-bottom: 0.3rem;
+      font-weight: 500;
+      color: #444;
+    }
+
+    .contact-form input,
+    .contact-form textarea {
+      width: 100%;
+      padding: 0.8rem;
+      margin-bottom: 1rem;
+      border: 1px solid #f3c8d6;
+      border-radius: 8px;
+      font-size: 1rem;
+      outline: none;
+      background: #fff;
+      transition: border-color 0.3s ease;
+    }
+
+    .contact-form input:focus,
+    .contact-form textarea:focus {
+      border-color: #ff8eb3;
+      box-shadow: 0 0 8px rgba(255, 142, 179, 0.3);
+    }
+
+    .contact-form button {
+      background-color: #ff8eb3;
+      color: #fff;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 1rem;
+      font-weight: 600;
+      display: block;
+      width: 100%;
+      transition: all 0.3s ease;
+    }
+
+    .contact-form button:hover {
+      background-color: #e8749c;
+      box-shadow: 0 0 12px rgba(255, 142, 179, 0.5);
+      transform: translateY(-2px);
+    }
+
+    /* 🌸 Contact Info */
+    .contact-info {
+      flex: 0.8;
+      min-width: 300px;
+      color: #555;
+      background: #fff;
+      border-radius: 1rem;
+      box-shadow: 0 4px 15px rgba(255, 142, 179, 0.1);
+      padding: 2rem;
+      line-height: 1.8;
+    }
+
+    .contact-info h3 {
+      color: #ff8eb3;
+      font-family: 'Playfair Display', serif;
+      margin-bottom: 1rem;
+    }
+
+    .contact-info p {
+      margin: 0.3rem 0;
+    }
+
+    /* 🌸 Footer */
+    footer {
+      background-color: #fff;
+      color: #444;
+      padding: 3rem 2rem;
+      text-align: center;
+      box-shadow: 0 -2px 10px rgba(0,0,0,0.05);
+      border-top: 2px solid rgba(255, 182, 200, 0.2);
+    }
+
+    .footer-inner {
+      max-width: 1000px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 2rem;
+    }
+
+    .footer-col h4 {
+      color: #ff8eb3;
+      font-size: 1.1rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .footer-col p, .footer-col a {
+      color: #555;
+      font-size: 0.95rem;
+      text-decoration: none;
+    }
+
+    .footer-col a:hover {
+      color: #ff8eb3;
+    }
+
+    .footer-bottom {
+      margin-top: 2rem;
+      font-size: 0.85rem;
+      color: #999;
+    }
+  </style>
+</head>
+
+<body>
+  <!-- 🌸 Header -->
+  <header class="site-header">
+    <div class="header-container">
+      <a href="index2.html" class="brand">✨ Glowelle</a>
+      <nav class="main-nav">
+        <a href="index2.html">Home</a>
+        <a href="products.html">Products</a>
+        <a href="about.html">About</a>
+        <a href="contact.html" class="active">Contact</a>
+        <a href="cart.html" class="cart-link">🛍️ Cart <span id="cart-count">0</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- 🌸 Hero -->
+  <section class="contact-hero">
+    <h1>Get in Touch</h1>
+    <p>We’d love to hear from you! Whether you have a question about products, orders, or anything else, 
+       our team is happy to help.</p>
+  </section>
+
+  <!-- 🌸 Contact Form + Info -->
+  <section class="contact-section">
+    <div class="contact-form">
+      <h2>Send us a Message</h2>
+      <form onsubmit="event.preventDefault(); alert('Thank you for contacting Glowelle! 💖');">
+        <label for="name">Name</label>
+        <input type="text" id="name" placeholder="Your full name" required>
+
+        <label for="email">Email</label>
+        <input type="email" id="email" placeholder="you@example.com" required>
+
+        <label for="message">Message</label>
+        <textarea id="message" rows="5" placeholder="Write your message..." required></textarea>
+
+        <button type="submit">Send Message</button>
+      </form>
+    </div>
+
+    <div class="contact-info">
+      <h3>Visit or Contact Us</h3>
+      <p>📍 Glowelle HQ, Rajkot, Gujarat, India</p>
+      <p>📧 support@glowelle.com</p>
+      <p>📞 +91 98765 43210</p>
+      <p>🕓 Mon - Sat: 9:00 AM – 7:00 PM</p>
+    </div>
+  </section>
+
+  <!-- 🌸 Footer -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-col">
+        <h4>Glowelle</h4>
+        <p>Beauty with a soft touch — made for you.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <a href="products.html">Products</a><br>
+        <a href="about.html">About</a>
+      </div>
+      <div class="footer-col">
+        <h4>Follow Us</h4>
+        <p>Instagram | Facebook | Pinterest</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; <span id="year"></span> Glowelle. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>

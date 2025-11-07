@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Beauty Tips — Glowelle Admin</title>
+<link href="styles.css" rel="stylesheet">
+</head>
+<body>
+<header class="site-header"><div class="container header-inner"><a href="index.html" class="brand">Glowelle Admin</a><nav class="main-nav"><a href="products.html">Products</a><a href="index.html">Dashboard</a><a href="login.html" id="logout">Logout</a></nav></div></header>
+<main class="container">
+  <h1>Beauty Tips</h1>
+  <p>Edit the tips shown on the public site below. Changes saved to localStorage.
+  </p>
+  <textarea id="tips-area" rows="10" style="width:100%;padding:1rem;border-radius:10px"></textarea>
+  <div style="text-align:right;margin-top:.6rem"><button id="save-tips" class="btn-primary">Save Tips</button></div>
+</main>
+<script>
+  if(!localStorage.getItem('glowelle_admin')) location.href='login.html';
+  const area = document.getElementById('tips-area');
+  area.value = localStorage.getItem('glowelle_tips') || 'Use gentle cleansers. Apply sunscreen daily. Stay hydrated.';
+  document.getElementById('save-tips').addEventListener('click',function(){ localStorage.setItem('glowelle_tips',area.value); alert('Saved'); });
+  document.getElementById('logout').addEventListener('click',function(){ localStorage.removeItem('glowelle_admin'); });
+</script>
+</body>
+</html>

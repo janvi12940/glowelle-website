@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>About Glowelle</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+
+  <style>
+    /* 🌸 Page Base */
+    body {
+      font-family: 'Inter', sans-serif;
+      background: linear-gradient(135deg, #fff9fb 0%, #ffe6f0 100%);
+      margin: 0;
+      color: #333;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* 🌸 Header (matches other pages) */
+    .site-header {
+      background: linear-gradient(135deg, rgba(255, 224, 234, 0.8), rgba(255, 243, 247, 0.8));
+      backdrop-filter: blur(12px);
+      box-shadow: 0 4px 20px rgba(255, 142, 179, 0.25);
+      padding: 1rem 2rem;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      border-bottom: 2px solid rgba(255, 182, 200, 0.2);
+    }
+
+    .header-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      font-weight: 700;
+      color: #ff7ca4;
+      text-decoration: none;
+      text-shadow: 0 0 10px rgba(255, 142, 179, 0.3);
+    }
+
+    .main-nav a {
+      text-decoration: none;
+      color: #333;
+      font-weight: 500;
+      margin-left: 1.8rem;
+      font-family: 'Inter', sans-serif;
+      font-size: 1rem;
+      position: relative;
+      transition: color 0.3s ease;
+    }
+
+    .main-nav a:hover,
+    .main-nav a.active {
+      color: #ff6f9e;
+    }
+
+    .cart-link {
+      font-weight: 600;
+      background-color: rgba(255, 142, 179, 0.1);
+      padding: 8px 14px;
+      border-radius: 8px;
+      transition: all 0.3s ease;
+    }
+
+    .cart-link:hover {
+      background-color: #ff8eb3;
+      color: #fff;
+      box-shadow: 0 0 12px rgba(255, 142, 179, 0.5);
+    }
+
+    /* 🌸 About Hero Section */
+    .about-hero {
+      text-align: center;
+      padding: 6rem 2rem 3rem;
+      background: linear-gradient(135deg, #ffe3ec, #fff8fa);
+    }
+
+    .about-hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 3rem;
+      color: #ff7ca4;
+      margin-bottom: 1rem;
+    }
+
+    .about-hero p {
+      max-width: 700px;
+      margin: 0 auto;
+      font-size: 1.1rem;
+      color: #555;
+    }
+
+    /* 🌸 Brand Story Section */
+    .brand-story {
+      max-width: 1100px;
+      margin: 4rem auto;
+      padding: 2rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 2rem;
+    }
+
+    .brand-story img {
+      width: 400px;
+      border-radius: 16px;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+      object-fit: cover;
+    }
+
+    .story-text {
+      max-width: 550px;
+    }
+
+    .story-text h2 {
+      font-family: 'Playfair Display', serif;
+      color: #ff8eb3;
+      font-size: 2rem;
+      margin-bottom: 1rem;
+    }
+
+    .story-text p {
+      color: #555;
+      font-size: 1.05rem;
+    }
+
+    /* 🌸 Values Section */
+    .values {
+      text-align: center;
+      padding: 5rem 2rem;
+      background: #fff;
+    }
+
+    .values h2 {
+      font-family: 'Playfair Display', serif;
+      color: #ff8eb3;
+      font-size: 2rem;
+      margin-bottom: 2rem;
+    }
+
+    .values-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 2rem;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .value-card {
+      background: linear-gradient(135deg, #fff0f5, #ffe6ef);
+      padding: 2rem;
+      border-radius: 1rem;
+      box-shadow: 0 4px 12px rgba(255, 142, 179, 0.1);
+      transition: all 0.3s ease;
+    }
+
+    .value-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 8px 18px rgba(255, 142, 179, 0.2);
+    }
+
+    .value-card h3 {
+      color: #ff6f9e;
+      margin-bottom: 0.5rem;
+      font-family: 'Playfair Display', serif;
+    }
+
+    .value-card p {
+      color: #555;
+      font-size: 0.95rem;
+    }
+
+    /* 🌸 Footer */
+    footer {
+      background-color: #fff;
+      color: #444;
+      padding: 3rem 2rem;
+      text-align: center;
+      box-shadow: 0 -2px 10px rgba(0,0,0,0.05);
+      border-top: 2px solid rgba(255, 182, 200, 0.2);
+    }
+
+    .footer-inner {
+      max-width: 1000px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 2rem;
+    }
+
+    .footer-col h4 {
+      color: #ff8eb3;
+      font-size: 1.1rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .footer-col p, .footer-col a {
+      color: #555;
+      font-size: 0.95rem;
+      line-height: 1.6;
+      text-decoration: none;
+    }
+
+    .footer-col a:hover {
+      color: #ff8eb3;
+    }
+
+    .footer-bottom {
+      margin-top: 2rem;
+      font-size: 0.85rem;
+      color: #999;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- 🌸 Header -->
+  <header class="site-header">
+    <div class="header-container">
+      <a href="index.html" class="brand">✨ Glowelle</a>
+      <nav class="main-nav">
+        <a href="index2.html">Home</a>
+        <a href="products.html">Products</a>
+        <a href="about.html" class="active">About</a>
+        <a href="contact.html">Contact</a>
+        <a href="cart.html" class="cart-link">🛍️ Cart <span id="cart-count">0</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- 🌸 Hero -->
+  <section class="about-hero">
+    <h1>About Glowelle</h1>
+    <p>Glowelle is a curated beauty brand focused on gentle formulations, minimalist design, and thoughtful packaging. 
+      Our mission is to help you feel confident and radiant every day.</p>
+  </section>
+
+  <!-- 🌸 Brand Story -->
+  <section class="brand-story">
+    <img src="img9.avif" alt="Glowelle skincare product">
+    <div class="story-text">
+      <h2>Our Story</h2>
+      <p>Founded with love, Glowelle believes in celebrating individuality through clean, effective, and beautifully designed beauty essentials. 
+        Every product is crafted with high-quality ingredients and packaged with care to elevate your daily self-care routine.</p>
+      <p>We’re not just about beauty — we’re about confidence, comfort, and glow that comes from within. 💖</p>
+    </div>
+  </section>
+
+  <!-- 🌸 Our Values -->
+  <section class="values">
+    <h2>Our Values</h2>
+    <div class="values-grid">
+      <div class="value-card">
+        <h3>🌿 Clean Ingredients</h3>
+        <p>We source safe, skin-loving ingredients that are gentle and effective for all skin types.</p>
+      </div>
+      <div class="value-card">
+        <h3>🎁 Thoughtful Packaging</h3>
+        <p>Our packaging is designed with simplicity, sustainability, and elegance in mind.</p>
+      </div>
+      <div class="value-card">
+        <h3>💎 Accessible Luxury</h3>
+        <p>We make premium-quality beauty accessible, because everyone deserves to feel beautiful.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 🌸 Footer -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-col">
+        <h4>Glowelle</h4>
+        <p>Beauty with a soft touch — made for you.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <a href="products.html">Products</a><br>
+        <a href="contact.html">Contact</a>
+      </div>
+      <div class="footer-col">
+        <h4>Follow Us</h4>
+        <p>Instagram | Facebook | Pinterest</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; <span id="year"></span> Glowelle. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>

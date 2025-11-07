@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Edit Product — Glowelle Admin</title>
+<link href="style1.css" rel="stylesheet">
+</head>
+<body>
+<header class="site-header"><div class="container header-inner"><a href="index.html" class="brand">Glowelle Admin</a><nav class="main-nav"><a href="products.html">Products</a><a href="tips.html">Beauty Tips</a><a href="login.html" id="logout">Logout</a></nav></div></header>
+<main class="container">
+  <h1 id="form-title">Add / Edit Product</h1>
+  <form id="product-form">
+    <label for="pid">ID (auto)</label>
+    <input id="pid" name="pid" readonly>
+    <label for="pname">Name</label>
+    <input id="pname" name="pname" required>
+    <label for="pprice">Price</label>
+    <input id="pprice" name="pprice" type="number" required>
+    <label for="pimg">Image URL</label>
+    <input id="pimg" name="pimg">
+    <label for="pdesc">Description</label>
+    <textarea id="pdesc" name="pdesc" rows="4"></textarea>
+    <button class="btn-primary" type="submit">Save</button>
+  </form>
+</main>
+<script>
+  if(!localStorage.getItem('glowelle_admin')) location.href='login.html';
+  const qs = new URLSearchParams(location.search);
+  const id = qs.get('id');
+  const form = document.getElementById('product-form');
+  function loadForEdit(){
+    if(!id) return;
+    const list = JSON.parse(localStorage.getItem('glowelle_products')||'[]');
+    const p = list.find(x=>String(x.id)===String(id));
+    if(!p) return;
+    document.getElementById('pid').value = p.id;
+    document.getElementById('pname').value = p.name;
+    document.getElementById('pprice').value = p.price;
+    document.getElementById('pimg').value = p.img;
+    document.getElementById('pdesc').value = p.desc;
+    document.getElementById('form-title').textContent = 'Edit Product';
+  }
+  form.addEventListener('submit',function(e){ e.preventDefault(); const list = JSON.parse(localStorage.getItem('glowelle_products')||'[]'); if(id){ // update
+      const idx = list.findIndex(x=>String(x.id)===String(id)); list[idx] = { id:Number(id), name:document.getElementById('pname').value, price:Number(document.getElementById('pprice').value), img:document.getElementById('pimg').value||'../images/p1.jpg', desc:document.getElementById('pdesc').value };
+    } else { const newid = Date.now(); list.push({ id:newid, name:document.getElementById('pname').value, price:Number(document.getElementById('pprice').value), img:document.getElementById('pimg').value||'../images/p1.jpg', desc:document.getElementById('pdesc').value }); }
+    localStorage.setItem('glowelle_products',JSON.stringify(list)); alert('Saved'); location.href='products.html'; });
+  loadForEdit();
+  document.getElementById('logout').addEventListener('click',function(){ localStorage.removeItem('glowelle_admin'); });
+</script>
+</body>
+</html>
